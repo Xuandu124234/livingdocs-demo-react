@@ -13,8 +13,12 @@ export function formatCurrency(value: number, currency = 'USD', locale = 'en-US'
  *
  * @see formatCurrency
  */
-export function formatPercent(ratio: number, locale = 'en-US'): string {
-  return new Intl.NumberFormat(locale, { style: 'percent' }).format(ratio);
+export function formatPercent(ratio: number, locale = 'en-US', decimals = 0): string {
+  return new Intl.NumberFormat(locale, {
+    style: 'percent',
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(ratio);
 }
 
 /**
